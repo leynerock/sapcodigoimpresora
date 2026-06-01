@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAP Código Impresora</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">SAP Business One · Service Layer</p>
+      <h1>Editor pequeño de campos con auditoría</h1>
+      <p>Consulta un registro, modifica un campo como <strong>U_rslote</strong> y guarda el cambio en SAP con historial local.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Datos del registro</h2>
+      <div class="grid">
+        <label>Tabla / EntitySet
+          <input id="table" value="RSDATAPSJ" autocomplete="off">
+        </label>
+        <label class="checkbox">
+          <input id="prependPrefix" type="checkbox" checked>
+          Usar prefijo Service Layer <code>U_</code> automáticamente
+        </label>
+        <label>Campo llave
+          <input id="keyField" value="Code" autocomplete="off">
+        </label>
+        <label>Valor llave
+          <input id="keyValue" placeholder="Ej: código del registro" autocomplete="off">
+        </label>
+        <label>Campo a modificar
+          <input id="fieldName" value="U_rslote" autocomplete="off">
+        </label>
+      </div>
+      <button id="queryButton">Consultar en SAP</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Actualizar campo</h2>
+      <div class="grid">
+        <label>Valor actual
+          <input id="oldValue" readonly>
+        </label>
+        <label>Nuevo valor
+          <input id="newValue" placeholder="Nuevo código de impresión" autocomplete="off">
+        </label>
+        <label>Usuario / responsable
+          <input id="requestedBy" placeholder="Nombre de quien hace el cambio" autocomplete="off">
+        </label>
+        <label>Motivo
+          <input id="reason" placeholder="Opcional" autocomplete="off">
+        </label>
+      </div>
+      <button id="updateButton">Actualizar en SAP</button>
+    </section>
+
+    <section class="card">
+      <h2>Resultado</h2>
+      <pre id="output">Listo para consultar.</pre>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>Auditoría reciente</h2>
+        <button id="refreshAuditButton" class="secondary">Actualizar auditoría</button>
+      </div>
+      <div id="auditList" class="audit-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

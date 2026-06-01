@@ -1,0 +1,23 @@
+{
+  "name": "sap-codigo-impresora",
+  "version": "0.1.0",
+  "description": "Programa pequeño para consultar y actualizar campos en SAP Business One Service Layer con auditoría.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/sapServiceLayer.js && node --check src/auditLog.js && node --check test/validation.test.js",
+    "test": "node test/validation.test.js",
+    "package:local": "node scripts/package-local.js"
+  },
+  "keywords": [
+    "sap",
+    "service-layer",
+    "business-one",
+    "audit"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
